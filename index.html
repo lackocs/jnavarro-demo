@@ -28,11 +28,6 @@
       "postalCode": "08032",
       "addressCountry": "ES"
     },
-    "geo": {
-      "@type": "GeoCoordinates",
-      "latitude": 41.4186,
-      "longitude": 2.1572
-    },
     "areaServed": "Barcelona",
     "aggregateRating": {
       "@type": "AggregateRating",
@@ -59,8 +54,9 @@
 </head>
 <body>
   <a class="skip-link" href="#contenido" data-i18n="skip">Saltar al contenido</a>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
-  <header class="site-header" id="top">
+  <header class="site-header" id="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="#top" aria-label="Ebanisteria J. Navarro e Hijo">
         <span class="brand-mark" aria-hidden="true">JN</span>
@@ -72,6 +68,7 @@
 
       <nav class="nav" id="nav" aria-label="Principal">
         <a href="#servicios" data-i18n="navServices">Servicios</a>
+        <a href="#acabados" data-i18n="navStudio">Acabados</a>
         <a href="#galeria" data-i18n="navGallery">Galería</a>
         <a href="#proceso" data-i18n="navProcess">Proceso</a>
         <a href="#calculadora" data-i18n="navCalc">Calculadora</a>
@@ -79,12 +76,16 @@
       </nav>
 
       <div class="header-actions">
+        <p class="status-badge" id="status-badge">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="status-text" data-i18n="statusClosed">Taller cerrado ahora · Respondemos por WhatsApp</span>
+        </p>
         <div class="lang-switch" role="group" aria-label="Idioma">
           <button type="button" class="lang-btn is-active" data-lang="es" aria-pressed="true">ES</button>
           <button type="button" class="lang-btn" data-lang="ca" aria-pressed="false">CA</button>
         </div>
         <a class="btn btn-ghost header-wa" href="https://wa.me/34609002200" target="_blank" rel="noopener">WhatsApp</a>
-        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav" data-i18n-aria="menuOpen">
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Abrir menú">
           <span></span><span></span>
         </button>
       </div>
@@ -92,307 +93,335 @@
   </header>
 
   <main id="contenido">
-    <section class="hero" aria-labelledby="hero-title">
-      <img class="hero-photo" src="./images/hero.jpg" alt="Salón con suelo de madera, ventanales de madera y mobiliario de interior" width="2800" height="1477">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-media">
+        <img class="hero-photo" src="./images/hero.jpg" alt="Salón con suelo de madera, ventanales de madera y mobiliario de interior" width="2800" height="1477">
+      </div>
       <div class="hero-scrim"></div>
       <div class="wrap hero-content">
-        <p class="trust-pill">
+        <p class="trust-pill reveal-hero">
           <span>5,0 ★</span>
           <span data-i18n="trustReviews">113 reseñas en Google</span>
           <span>Horta-Guinardó, Barcelona</span>
         </p>
-        <p class="kicker" data-i18n="heroKicker">Taller de ebanistería en El Carmel</p>
-        <h1 id="hero-title" data-i18n="heroTitle">La madera, medida para tu casa.</h1>
-        <p class="hero-lead" data-i18n="heroLead">Armarios, cocinas, puertas, parquet y restauración. Oficio de carpintería a medida desde Carrer de Beatriu, 8, en Horta-Guinardó.</p>
-        <div class="hero-ctas">
+        <p class="kicker reveal-hero" data-i18n="heroKicker">Taller de ebanistería en El Carmel</p>
+        <h1 id="hero-title" class="reveal-hero" data-i18n="heroTitle">La madera, medida para tu casa.</h1>
+        <p class="hero-lead reveal-hero" data-i18n="heroLead">Armarios, cocinas, puertas, parquet y restauración. Oficio de carpintería a medida desde Carrer de Beatriu, 8, en Horta-Guinardó.</p>
+        <div class="hero-ctas reveal-hero">
           <a class="btn btn-brass" href="https://wa.me/34609002200?text=Hola%2C%20quiero%20pedir%20presupuesto%20para%20un%20trabajo%20de%20ebanister%C3%ADa." target="_blank" rel="noopener" data-i18n="ctaWhatsapp">Pedir presupuesto por WhatsApp</a>
           <a class="btn btn-light" href="#calculadora" data-i18n="ctaCalc">Calcular proyecto</a>
         </div>
+        <p class="status-badge status-badge-hero" id="status-badge-hero">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span class="status-text-clone" data-i18n="statusClosed">Taller cerrado ahora · Respondemos por WhatsApp</span>
+        </p>
       </div>
+      <a class="scroll-indicator" href="#metricas" data-i18n-aria="scrollHint" aria-label="Desplazarse a los datos del taller">
+        <span data-i18n="scrollHint">Descubrir</span>
+        <i></i>
+      </a>
     </section>
 
-    <section class="proof-strip" aria-label="Datos del taller">
-      <div class="wrap proof-grid">
-        <div>
-          <strong>5,0 ★</strong>
-          <span data-i18n="proofRating">113 reseñas en Google</span>
-        </div>
-        <div>
-          <strong data-i18n="proofAddressLabel">Taller</strong>
-          <span>Carrer de Beatriu, 8 · El Carmel</span>
-        </div>
-        <div>
-          <strong data-i18n="proofHoursLabel">Horario</strong>
-          <span data-i18n="proofHours">L–V · 09:00–13:00 y 16:00–20:00</span>
-        </div>
-        <div>
-          <strong data-i18n="proofPhoneLabel">WhatsApp</strong>
-          <span>609 00 22 00</span>
-        </div>
+    <section class="metric-strip" id="metricas" aria-label="Datos del taller">
+      <div class="wrap metric-grid">
+        <article class="reveal">
+          <strong><span data-count="5" data-decimals="1">5,0</span> ★</strong>
+          <span data-i18n="metricRating">Valoración en Google</span>
+        </article>
+        <article class="reveal">
+          <strong data-count="113">113</strong>
+          <span data-i18n="metricReviews">Reseñas verificadas</span>
+        </article>
+        <article class="reveal">
+          <strong data-count="7">7</strong>
+          <span data-i18n="metricServices">Especialidades</span>
+        </article>
+        <article class="reveal">
+          <strong>Barcelona</strong>
+          <span data-i18n="metricArea">Zona de servicio</span>
+        </article>
       </div>
     </section>
 
     <section class="section" id="servicios">
       <div class="wrap">
-        <div class="section-head">
+        <div class="section-head reveal">
           <p class="kicker" data-i18n="servicesKicker">Oficio</p>
           <h2 data-i18n="servicesTitle">Trabajos de ebanistería y carpintería a medida</h2>
           <p class="section-lead" data-i18n="servicesLead">Siete servicios del taller, pensados para casas de Barcelona: desde un armario hasta una reforma completa.</p>
         </div>
         <div class="service-grid">
-          <article class="service-card">
-            <span class="service-num">01</span>
-            <h3 data-i18n="svc1Title">Armarios a medida y vestidores</h3>
-            <p data-i18n="svc1Text">Almacenaje hecho a la medida del hueco, con distribución pensada para el uso diario.</p>
-          </article>
-          <article class="service-card">
-            <span class="service-num">02</span>
-            <h3 data-i18n="svc2Title">Cocinas y baños a medida</h3>
-            <p data-i18n="svc2Text">Mobiliario de cocina y baño ajustado al espacio, al uso y al acabado que elijas.</p>
-          </article>
-          <article class="service-card">
-            <span class="service-num">03</span>
-            <h3 data-i18n="svc3Title">Puertas de interior y parquet</h3>
-            <p data-i18n="svc3Text">Puertas interiores y suelos de madera para renovar el paso y el ambiente de la casa.</p>
-          </article>
-          <article class="service-card">
-            <span class="service-num">04</span>
-            <h3 data-i18n="svc4Title">Reformas integrales</h3>
-            <p data-i18n="svc4Text">Carpintería y madera integradas en una reforma completa de la vivienda.</p>
-          </article>
-          <article class="service-card">
-            <span class="service-num">05</span>
-            <h3 data-i18n="svc5Title">Dormitorios y comedores a medida</h3>
-            <p data-i18n="svc5Text">Muebles de dormitorio y comedor diseñados para las medidas reales de cada estancia.</p>
-          </article>
-          <article class="service-card">
-            <span class="service-num">06</span>
-            <h3 data-i18n="svc6Title">Restauración de muebles y sillas</h3>
-            <p data-i18n="svc6Text">Recuperación de piezas de madera: muebles, sillas y elementos que merecen seguir en casa.</p>
-          </article>
-          <article class="service-card service-card-wide">
-            <span class="service-num">07</span>
-            <h3 data-i18n="svc7Title">Reparaciones en general</h3>
-            <p data-i18n="svc7Text">Ajustes, reparaciones y trabajos de carpintería para el día a día del hogar.</p>
-          </article>
+          <article class="service-card reveal"><span class="service-num">01</span><h3 data-i18n="svc1Title">Armarios a medida y vestidores</h3><p data-i18n="svc1Text">Almacenaje hecho a la medida del hueco, con distribución pensada para el uso diario.</p></article>
+          <article class="service-card reveal"><span class="service-num">02</span><h3 data-i18n="svc2Title">Cocinas y baños a medida</h3><p data-i18n="svc2Text">Mobiliario de cocina y baño ajustado al espacio, al uso y al acabado que elijas.</p></article>
+          <article class="service-card reveal"><span class="service-num">03</span><h3 data-i18n="svc3Title">Puertas de interior y parquet</h3><p data-i18n="svc3Text">Puertas interiores y suelos de madera para renovar el paso y el ambiente de la casa.</p></article>
+          <article class="service-card reveal"><span class="service-num">04</span><h3 data-i18n="svc4Title">Reformas integrales</h3><p data-i18n="svc4Text">Carpintería y madera integradas en una reforma completa de la vivienda.</p></article>
+          <article class="service-card reveal"><span class="service-num">05</span><h3 data-i18n="svc5Title">Dormitorios y comedores a medida</h3><p data-i18n="svc5Text">Muebles de dormitorio y comedor diseñados para las medidas reales de cada estancia.</p></article>
+          <article class="service-card reveal"><span class="service-num">06</span><h3 data-i18n="svc6Title">Restauración de muebles y sillas</h3><p data-i18n="svc6Text">Recuperación de piezas de madera: muebles, sillas y elementos que merecen seguir en casa.</p></article>
+          <article class="service-card service-card-wide reveal"><span class="service-num">07</span><h3 data-i18n="svc7Title">Reparaciones en general</h3><p data-i18n="svc7Text">Ajustes, reparaciones y trabajos de carpintería para el día a día del hogar.</p></article>
         </div>
       </div>
     </section>
 
-    <section class="section section-alt" id="galeria">
+    <section class="section section-alt" id="acabados">
       <div class="wrap">
-        <div class="section-head">
+        <div class="section-head reveal">
+          <p class="kicker" data-i18n="studioKicker">Finish Studio</p>
+          <h2 data-i18n="studioTitle">Elige tu madera y acabado</h2>
+          <p class="section-lead" data-i18n="studioLead">Prueba cuatro acabados táctiles y llévalos al presupuesto. El material definitivo se confirma con el taller.</p>
+        </div>
+
+        <div class="studio-layout">
+          <div class="studio-swatches reveal" role="listbox" aria-label="Acabados">
+            <button type="button" class="swatch is-active" data-finish="oak" role="option" aria-selected="true">
+              <span class="swatch-chip chip-oak"></span>
+              <strong data-i18n="finishOak">Roble Natural</strong>
+            </button>
+            <button type="button" class="swatch" data-finish="walnut" role="option" aria-selected="false">
+              <span class="swatch-chip chip-walnut"></span>
+              <strong data-i18n="finishWalnut">Nogal Americano</strong>
+            </button>
+            <button type="button" class="swatch" data-finish="lacquer" role="option" aria-selected="false">
+              <span class="swatch-chip chip-lacquer"></span>
+              <strong data-i18n="finishLacquer">Lacado Mate</strong>
+            </button>
+            <button type="button" class="swatch" data-finish="ash" role="option" aria-selected="false">
+              <span class="swatch-chip chip-ash"></span>
+              <strong data-i18n="finishAsh">Fresno Humo</strong>
+            </button>
+          </div>
+
+          <div class="studio-preview reveal-mask" id="studio-preview" data-finish="oak">
+            <img src="./images/wardrobe.jpg" alt="Vista de referencia de un vestidor de madera" width="2400" height="1602">
+            <div class="studio-preview-copy">
+              <p class="kicker kicker-light" data-i18n="studioMood">Ambiente</p>
+              <h3 id="studio-finish-name">Roble Natural</h3>
+              <p id="studio-finish-text" data-i18n="studioOakText">Tono cálido y veta visible. Encaja en armarios, cocinas y piezas de uso diario.</p>
+              <div class="studio-tags">
+                <span id="studio-tag-1" data-i18n="studioOakTag1">Veta natural</span>
+                <span id="studio-tag-2" data-i18n="studioOakTag2">Uso diario</span>
+                <span id="studio-tag-3" data-i18n="studioOakTag3">Armarios y cocinas</span>
+              </div>
+              <button type="button" class="btn btn-brass" id="use-finish" data-i18n="studioUse">Usar este acabado en mi presupuesto</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="ba-block reveal">
+          <div class="section-head">
+            <p class="kicker" data-i18n="baKicker">Comparador</p>
+            <h3 data-i18n="baTitle">De un espacio estándar a un ambiente de madera</h3>
+            <p class="section-lead" data-i18n="baLead">Arrastra el control para comparar. Son fotografías de archivo, no la misma obra.</p>
+          </div>
+          <div class="ba-slider" id="ba-slider">
+            <img class="ba-after" src="./images/after-bespoke.jpg" alt="Interior con suelo y revestimiento de madera" width="2400" height="1632">
+            <div class="ba-before" id="ba-before">
+              <img src="./images/before-standard.jpg" alt="Salón de referencia con acabado estándar" width="2400" height="1600">
+            </div>
+            <div class="ba-handle" id="ba-handle" aria-hidden="true"><span></span></div>
+            <label class="sr-only" for="ba-range" data-i18n="baRange">Comparar antes y después</label>
+            <input id="ba-range" type="range" min="0" max="100" value="52">
+            <span class="ba-label ba-label-before" data-i18n="baBefore">Estándar</span>
+            <span class="ba-label ba-label-after" data-i18n="baAfter">Madera a medida</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="galeria">
+      <div class="wrap">
+        <div class="section-head reveal">
           <p class="kicker" data-i18n="galleryKicker">Referencias visuales</p>
           <h2 data-i18n="galleryTitle">Madera, interiores y oficio</h2>
           <p class="section-lead" data-i18n="galleryLead">Fotografías de archivo para mostrar el tipo de trabajo: vestidores, cocinas, parquet, baños y taller. No corresponden a obras concretas del taller.</p>
         </div>
-        <div class="gallery">
-          <figure class="gallery-item gallery-item-lg">
+        <div class="filter-tabs reveal" role="tablist" aria-label="Filtrar galería">
+          <button type="button" class="filter-tab is-active" data-filter="all" role="tab" aria-selected="true" data-i18n="filterAll">Todos</button>
+          <button type="button" class="filter-tab" data-filter="wardrobes" role="tab" aria-selected="false" data-i18n="filterWardrobes">Armarios</button>
+          <button type="button" class="filter-tab" data-filter="kitchens" role="tab" aria-selected="false" data-i18n="filterKitchens">Cocinas</button>
+          <button type="button" class="filter-tab" data-filter="doors" role="tab" aria-selected="false" data-i18n="filterDoors">Puertas y Parquet</button>
+          <button type="button" class="filter-tab" data-filter="baths" role="tab" aria-selected="false" data-i18n="filterBaths">Baños</button>
+          <button type="button" class="filter-tab" data-filter="workshop" role="tab" aria-selected="false" data-i18n="filterWorkshop">Taller</button>
+        </div>
+        <div class="gallery" id="gallery">
+          <button type="button" class="gallery-item reveal-mask" data-category="wardrobes" data-caption-key="gal1" data-wa-key="waCatWardrobe">
             <img src="./images/wardrobe.jpg" alt="Vestidor de madera a medida con estantes y cajones" width="2400" height="1602" loading="lazy">
-            <figcaption data-i18n="gal1">Armarios y vestidores a medida</figcaption>
-          </figure>
-          <figure class="gallery-item">
+            <span data-i18n="gal1">Armarios y vestidores a medida</span>
+          </button>
+          <button type="button" class="gallery-item reveal-mask" data-category="wardrobes" data-caption-key="gal7" data-wa-key="waCatWardrobe">
+            <img src="./images/wardrobe-2.jpg" alt="Vestidor con baldas, cajones e iluminación lineal" width="2400" height="1600" loading="lazy">
+            <span data-i18n="gal7">Vestidor con almacenaje a medida</span>
+          </button>
+          <button type="button" class="gallery-item reveal-mask" data-category="kitchens" data-caption-key="gal2" data-wa-key="waCatKitchen">
             <img src="./images/kitchen.jpg" alt="Cocina de roble a medida con isla y suelo de madera" width="2400" height="1600" loading="lazy">
-            <figcaption data-i18n="gal2">Cocinas a medida</figcaption>
-          </figure>
-          <figure class="gallery-item">
+            <span data-i18n="gal2">Cocinas a medida</span>
+          </button>
+          <button type="button" class="gallery-item reveal-mask" data-category="kitchens" data-caption-key="gal8" data-wa-key="waCatKitchen">
+            <img src="./images/kitchen-2.jpg" alt="Cocina con isla y suelo de madera en espiga" width="2400" height="1602" loading="lazy">
+            <span data-i18n="gal8">Cocina y parquet</span>
+          </button>
+          <button type="button" class="gallery-item reveal-mask" data-category="doors" data-caption-key="gal3" data-wa-key="waCatDoors">
             <img src="./images/doors-parquet.jpg" alt="Interior con puerta y suelo de parquet" width="2400" height="3600" loading="lazy">
-            <figcaption data-i18n="gal3">Puertas de interior y parquet</figcaption>
-          </figure>
-          <figure class="gallery-item">
+            <span data-i18n="gal3">Puertas de interior y parquet</span>
+          </button>
+          <button type="button" class="gallery-item reveal-mask" data-category="baths" data-caption-key="gal4" data-wa-key="waCatBath">
             <img src="./images/bathroom.jpg" alt="Baño con mueble de madera a medida" width="2400" height="3599" loading="lazy">
-            <figcaption data-i18n="gal4">Baños a medida</figcaption>
-          </figure>
-          <figure class="gallery-item">
-            <img src="./images/wood-interior.jpg" alt="Salón con revestimiento de madera y cocina abierta" width="2400" height="1632" loading="lazy">
-            <figcaption data-i18n="gal5">Interiores de madera</figcaption>
-          </figure>
-          <figure class="gallery-item gallery-item-wide">
+            <span data-i18n="gal4">Baños a medida</span>
+          </button>
+          <button type="button" class="gallery-item reveal-mask" data-category="workshop" data-caption-key="gal6" data-wa-key="waCatWorkshop">
             <img src="./images/workshop.jpg" alt="Trabajo artesanal de madera en un taller de ebanistería" width="2400" height="1600" loading="lazy">
-            <figcaption data-i18n="gal6">Oficio de taller</figcaption>
-          </figure>
+            <span data-i18n="gal6">Oficio de taller</span>
+          </button>
+          <button type="button" class="gallery-item reveal-mask" data-category="doors" data-caption-key="gal5" data-wa-key="waCatDoors">
+            <img src="./images/wood-interior.jpg" alt="Salón con revestimiento de madera y cocina abierta" width="2400" height="1632" loading="lazy">
+            <span data-i18n="gal5">Interiores de madera</span>
+          </button>
         </div>
       </div>
     </section>
 
-    <section class="section" id="proceso">
+    <section class="section section-alt" id="proceso">
       <div class="wrap">
-        <div class="section-head">
+        <div class="section-head reveal">
           <p class="kicker" data-i18n="processKicker">Cómo trabajamos</p>
           <h2 data-i18n="processTitle">Tres pasos, de la visita a la instalación</h2>
         </div>
         <ol class="process-grid">
-          <li>
-            <span>01</span>
-            <h3 data-i18n="step1Title">Visita y medición en Barcelona</h3>
-            <p data-i18n="step1Text">Concertamos la visita, tomamos medidas reales y vemos el espacio tal como es.</p>
-          </li>
-          <li>
-            <span>02</span>
-            <h3 data-i18n="step2Title">Diseño y presupuesto cerrado</h3>
-            <p data-i18n="step2Text">Definimos el trabajo, el acabado y un presupuesto claro antes de fabricar.</p>
-          </li>
-          <li>
-            <span>03</span>
-            <h3 data-i18n="step3Title">Fabricación en taller e instalación limpia</h3>
-            <p data-i18n="step3Text">Se fabrica en taller y se instala en casa con el cuidado que pide un trabajo a medida.</p>
-          </li>
+          <li class="reveal"><span>01</span><h3 data-i18n="step1Title">Visita y medición en Barcelona</h3><p data-i18n="step1Text">Concertamos la visita, tomamos medidas reales y vemos el espacio tal como es.</p></li>
+          <li class="reveal"><span>02</span><h3 data-i18n="step2Title">Diseño y presupuesto cerrado</h3><p data-i18n="step2Text">Definimos el trabajo, el acabado y un presupuesto claro antes de fabricar.</p></li>
+          <li class="reveal"><span>03</span><h3 data-i18n="step3Title">Fabricación en taller e instalación limpia</h3><p data-i18n="step3Text">Se fabrica en taller y se instala en casa con el cuidado que pide un trabajo a medida.</p></li>
         </ol>
       </div>
     </section>
 
     <section class="section section-dark" id="calculadora">
       <div class="wrap calc-layout">
-        <div class="calc-intro">
+        <div class="calc-main reveal">
           <p class="kicker kicker-light" data-i18n="calcKicker">Orientación</p>
           <h2 data-i18n="calcTitle">Calcula tu proyecto</h2>
-          <p data-i18n="calcLead">Elige tipo de trabajo, acabado, alcance y barrio. Te preparamos un resumen para enviarlo por WhatsApp o correo. El presupuesto final lo confirma el taller tras la medición.</p>
+          <p class="calc-lead" data-i18n="calcLead">Elige tipo de trabajo, acabado, medidas aproximadas y barrio. El resumen se actualiza al momento. El presupuesto final lo confirma el taller tras la medición.</p>
+
+          <form class="calc-card" id="calc-form" novalidate>
+            <div class="calc-progress" aria-hidden="true">
+              <span class="is-active" data-step-dot="1"></span>
+              <span data-step-dot="2"></span>
+              <span data-step-dot="3"></span>
+              <span data-step-dot="4"></span>
+            </div>
+            <p class="calc-step-label" id="calc-step-label">1 / 4</p>
+
+            <fieldset class="calc-step is-active" data-step="1">
+              <legend data-i18n="calcStep1">1. Tipo de proyecto</legend>
+              <div class="visual-grid">
+                <label class="visual-card"><input type="radio" name="project" value="wardrobe"><span class="visual-icon">▣</span><strong data-i18n="optWardrobe">Armario a medida</strong></label>
+                <label class="visual-card"><input type="radio" name="project" value="kitchen"><span class="visual-icon">▭</span><strong data-i18n="optKitchen">Cocina o baño</strong></label>
+                <label class="visual-card"><input type="radio" name="project" value="doors"><span class="visual-icon">▤</span><strong data-i18n="optDoors">Puertas y parquet</strong></label>
+                <label class="visual-card"><input type="radio" name="project" value="bedroom"><span class="visual-icon">▢</span><strong data-i18n="optBedroom">Dormitorio o comedor</strong></label>
+                <label class="visual-card"><input type="radio" name="project" value="renovation"><span class="visual-icon">▦</span><strong data-i18n="optReno">Reforma integral</strong></label>
+                <label class="visual-card"><input type="radio" name="project" value="restore"><span class="visual-icon">◈</span><strong data-i18n="optRestore">Restauración</strong></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="calc-step" data-step="2" hidden>
+              <legend data-i18n="calcStep2">2. Acabado preferido</legend>
+              <div class="visual-grid visual-grid-finish">
+                <label class="visual-card finish-card"><input type="radio" name="finish" value="oak"><span class="swatch-chip chip-oak"></span><strong data-i18n="finishOak">Roble Natural</strong></label>
+                <label class="visual-card finish-card"><input type="radio" name="finish" value="walnut"><span class="swatch-chip chip-walnut"></span><strong data-i18n="finishWalnut">Nogal Americano</strong></label>
+                <label class="visual-card finish-card"><input type="radio" name="finish" value="lacquer"><span class="swatch-chip chip-lacquer"></span><strong data-i18n="finishLacquer">Lacado Mate</strong></label>
+                <label class="visual-card finish-card"><input type="radio" name="finish" value="ash"><span class="swatch-chip chip-ash"></span><strong data-i18n="finishAsh">Fresno Humo</strong></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="calc-step" data-step="3" hidden>
+              <legend data-i18n="calcStep3">3. Tamaño o alcance aproximado</legend>
+              <div class="range-block">
+                <div class="range-meta">
+                  <span data-i18n="calcRangeMin">Compacto</span>
+                  <strong id="range-label" data-i18n="optMedium">Estancia media</strong>
+                  <span data-i18n="calcRangeMax">Proyecto amplio</span>
+                </div>
+                <input id="scope-range" type="range" name="scopeRange" min="1" max="10" value="5">
+                <p class="calc-hint" data-i18n="calcScopeHint">Una orientación de tamaño. Las medidas exactas se toman en la visita.</p>
+              </div>
+            </fieldset>
+
+            <fieldset class="calc-step" data-step="4" hidden>
+              <legend data-i18n="calcStep4">4. Barrio en Barcelona</legend>
+              <label class="field">
+                <span data-i18n="calcBarrioLabel">Barrio (opcional)</span>
+                <input type="text" name="barrio" maxlength="80" data-i18n-placeholder="calcBarrioPh" placeholder="Ej. El Carmel, Gràcia, Eixample">
+              </label>
+            </fieldset>
+
+            <p class="calc-error" id="calc-error" hidden data-i18n="calcError">Elige una opción para continuar.</p>
+
+            <div class="calc-nav">
+              <button type="button" class="btn btn-ghost-dark" id="calc-back" hidden data-i18n="calcBack">Atrás</button>
+              <button type="button" class="btn btn-brass" id="calc-next" data-i18n="calcNext">Continuar</button>
+            </div>
+          </form>
         </div>
 
-        <form class="calc-card" id="calc-form" novalidate>
-          <div class="calc-progress" aria-hidden="true">
-            <span class="is-active" data-step-dot="1"></span>
-            <span data-step-dot="2"></span>
-            <span data-step-dot="3"></span>
-            <span data-step-dot="4"></span>
-          </div>
-
-          <fieldset class="calc-step is-active" data-step="1">
-            <legend data-i18n="calcStep1">1. Tipo de proyecto</legend>
-            <div class="choice-grid" role="radiogroup" aria-labelledby="calc-type-label">
-              <p id="calc-type-label" class="sr-only" data-i18n="calcStep1">1. Tipo de proyecto</p>
-              <label class="choice"><input type="radio" name="project" value="wardrobe" required><span data-i18n="optWardrobe">Armario a medida</span></label>
-              <label class="choice"><input type="radio" name="project" value="kitchen"><span data-i18n="optKitchen">Cocina o baño</span></label>
-              <label class="choice"><input type="radio" name="project" value="doors"><span data-i18n="optDoors">Puertas y parquet</span></label>
-              <label class="choice"><input type="radio" name="project" value="bedroom"><span data-i18n="optBedroom">Dormitorio o comedor</span></label>
-              <label class="choice"><input type="radio" name="project" value="renovation"><span data-i18n="optReno">Reforma integral</span></label>
-              <label class="choice"><input type="radio" name="project" value="restore"><span data-i18n="optRestore">Restauración</span></label>
-            </div>
-          </fieldset>
-
-          <fieldset class="calc-step" data-step="2" hidden>
-            <legend data-i18n="calcStep2">2. Acabado preferido</legend>
-            <div class="choice-grid">
-              <label class="choice"><input type="radio" name="finish" value="oak" required><span data-i18n="optOak">Roble natural</span></label>
-              <label class="choice"><input type="radio" name="finish" value="walnut"><span data-i18n="optWalnut">Nogal</span></label>
-              <label class="choice"><input type="radio" name="finish" value="lacquer"><span data-i18n="optLacquer">Lacado mate</span></label>
-              <label class="choice"><input type="radio" name="finish" value="melamine"><span data-i18n="optMelamine">Melamina premium</span></label>
-            </div>
-          </fieldset>
-
-          <fieldset class="calc-step" data-step="3" hidden>
-            <legend data-i18n="calcStep3">3. Tamaño o alcance aproximado</legend>
-            <div class="choice-grid choice-grid-3">
-              <label class="choice"><input type="radio" name="scope" value="compact" required><span data-i18n="optCompact">Compacto</span></label>
-              <label class="choice"><input type="radio" name="scope" value="medium"><span data-i18n="optMedium">Estancia media</span></label>
-              <label class="choice"><input type="radio" name="scope" value="large"><span data-i18n="optLarge">Proyecto amplio</span></label>
-            </div>
-            <p class="calc-hint" data-i18n="calcScopeHint">Una orientación de tamaño. Las medidas exactas se toman en la visita.</p>
-          </fieldset>
-
-          <fieldset class="calc-step" data-step="4" hidden>
-            <legend data-i18n="calcStep4">4. Barrio en Barcelona</legend>
-            <label class="field">
-              <span data-i18n="calcBarrioLabel">Barrio (opcional)</span>
-              <input type="text" name="barrio" maxlength="80" data-i18n-placeholder="calcBarrioPh" placeholder="Ej. El Carmel, Gràcia, Eixample">
-            </label>
-            <div class="calc-summary" id="calc-summary" hidden>
-              <p class="kicker" data-i18n="calcSummaryKicker">Resumen de orientación</p>
-              <dl id="calc-summary-list"></dl>
-              <p class="calc-note" data-i18n="calcNote">Esto no es un precio. Sirve para pedir presupuesto con los datos ya ordenados.</p>
-            </div>
-          </fieldset>
-
-          <p class="calc-error" id="calc-error" hidden data-i18n="calcError">Elige una opción para continuar.</p>
-
-          <div class="calc-nav">
-            <button type="button" class="btn btn-ghost-dark" id="calc-back" hidden data-i18n="calcBack">Atrás</button>
-            <button type="button" class="btn btn-brass" id="calc-next" data-i18n="calcNext">Continuar</button>
-          </div>
-
-          <div class="calc-send" id="calc-send" hidden>
+        <aside class="summary-card reveal" id="live-summary" aria-live="polite">
+          <p class="kicker kicker-light" data-i18n="liveSummaryKicker">Resumen de tu solicitud</p>
+          <dl>
+            <div><dt data-i18n="summaryProject">Proyecto</dt><dd id="sum-project">—</dd></div>
+            <div><dt data-i18n="summaryFinish">Acabado</dt><dd id="sum-finish"><i class="sum-dot" id="sum-dot"></i><span>—</span></dd></div>
+            <div><dt data-i18n="summaryScope">Medidas</dt><dd id="sum-scope">—</dd></div>
+            <div><dt data-i18n="summaryBarrio">Barrio</dt><dd id="sum-barrio" data-i18n="summaryBarrioEmpty">Por indicar</dd></div>
+            <div><dt data-i18n="summaryTime">Plazo</dt><dd id="sum-time">—</dd></div>
+          </dl>
+          <p class="calc-note" data-i18n="calcNote">Esto no es un precio ni un plazo cerrado. Sirve para pedir presupuesto con los datos ya ordenados.</p>
+          <div class="calc-send">
             <a class="btn btn-brass" id="calc-whatsapp" href="https://wa.me/34609002200" target="_blank" rel="noopener" data-i18n="calcSendWa">Enviar por WhatsApp</a>
-            <a class="btn btn-light-dark" id="calc-email" href="mailto:jnavarroehijo@gmail.com" data-i18n="calcSendMail">Enviar por correo</a>
+            <a class="btn btn-light-dark" id="calc-email" href="mailto:jnavarroehijo@gmail.com" data-i18n="calcSendMail">Enviar por Email</a>
           </div>
-        </form>
+        </aside>
       </div>
     </section>
 
     <section class="section" id="faq">
       <div class="wrap faq-layout">
-        <div class="section-head">
+        <div class="section-head reveal">
           <p class="kicker" data-i18n="faqKicker">Preguntas</p>
           <h2 data-i18n="faqTitle">Antes de pedir visita</h2>
         </div>
         <div class="faq-list">
-          <details>
-            <summary data-i18n="faq1q">¿Hacéis visitas de medición en Barcelona?</summary>
-            <p data-i18n="faq1a">Sí. El proceso empieza con visita y medición en Barcelona. Puedes pedirla por WhatsApp al 609 00 22 00 o por teléfono. El taller confirma disponibilidad y condiciones al contactar.</p>
-          </details>
-          <details>
-            <summary data-i18n="faq2q">¿Cuánto tarda un trabajo a medida?</summary>
-            <p data-i18n="faq2a">Depende del tipo de proyecto, el acabado y el alcance. El plazo se concreta en el presupuesto cerrado, después de la visita y la medición.</p>
-          </details>
-          <details>
-            <summary data-i18n="faq3q">¿Qué materiales y acabados se pueden elegir?</summary>
-            <p data-i18n="faq3a">En la calculadora puedes indicar una preferencia: roble natural, nogal, lacado mate o melamina premium. El material y el acabado definitivos se acuerdan con el taller en el presupuesto.</p>
-          </details>
-          <details>
-            <summary data-i18n="faq4q">¿Hacéis reformas integrales?</summary>
-            <p data-i18n="faq4a">Sí. El taller trabaja reformas integrales, además de cocinas, baños, armarios, puertas, parquet, dormitorios y comedores a medida.</p>
-          </details>
-          <details>
-            <summary data-i18n="faq5q">¿Restauráis muebles y sillas?</summary>
-            <p data-i18n="faq5a">Sí. El taller ofrece restauración de muebles y sillas, y también reparaciones en general. Envía fotos por WhatsApp para una primera orientación.</p>
-          </details>
+          <details class="reveal"><summary data-i18n="faq1q">¿Hacéis visitas de medición en Barcelona?</summary><p data-i18n="faq1a">Sí. El proceso empieza con visita y medición en Barcelona. Puedes pedirla por WhatsApp al 609 00 22 00 o por teléfono. El taller confirma disponibilidad y condiciones al contactar.</p></details>
+          <details class="reveal"><summary data-i18n="faq2q">¿Cuánto tarda un trabajo a medida?</summary><p data-i18n="faq2a">Depende del tipo de proyecto, el acabado y el alcance. El plazo se concreta en el presupuesto cerrado, después de la visita y la medición.</p></details>
+          <details class="reveal"><summary data-i18n="faq3q">¿Qué materiales y acabados se pueden elegir?</summary><p data-i18n="faq3a">Puedes indicar una preferencia: roble natural, nogal americano, lacado mate o fresno humo. El material y el acabado definitivos se acuerdan con el taller en el presupuesto.</p></details>
+          <details class="reveal"><summary data-i18n="faq4q">¿Hacéis reformas integrales?</summary><p data-i18n="faq4a">Sí. El taller trabaja reformas integrales, además de cocinas, baños, armarios, puertas, parquet, dormitorios y comedores a medida.</p></details>
+          <details class="reveal"><summary data-i18n="faq5q">¿Restauráis muebles y sillas?</summary><p data-i18n="faq5a">Sí. El taller ofrece restauración de muebles y sillas, y también reparaciones en general. Envía fotos por WhatsApp para una primera orientación.</p></details>
         </div>
       </div>
     </section>
 
     <section class="section section-alt" id="contacto">
       <div class="wrap contact-layout">
-        <div>
+        <div class="reveal">
           <p class="kicker" data-i18n="contactKicker">Taller</p>
           <h2 data-i18n="contactTitle">Ven, llama o escribe</h2>
           <p class="section-lead" data-i18n="contactLead">Ebanisteria J. Navarro e Hijo · El Carmel, Horta-Guinardó, Barcelona.</p>
-
+          <p class="status-badge status-badge-inline" id="status-badge-contact">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span class="status-text-clone" data-i18n="statusClosed">Taller cerrado ahora · Respondemos por WhatsApp</span>
+          </p>
           <ul class="contact-list">
-            <li>
-              <span data-i18n="contactAddressLabel">Dirección</span>
-              <strong>Carrer de Beatriu, 8, local<br>El Carmel, Horta-Guinardó, 08032 Barcelona</strong>
-            </li>
-            <li>
-              <span data-i18n="contactMobileLabel">Móvil / WhatsApp</span>
-              <a href="tel:+34609002200">609 00 22 00</a>
-            </li>
-            <li>
-              <span data-i18n="contactLandLabel">Fijo</span>
-              <a href="tel:+34934298020">934 29 80 20</a>
-            </li>
-            <li>
-              <span data-i18n="contactMailLabel">Email</span>
-              <a href="mailto:jnavarroehijo@gmail.com">jnavarroehijo@gmail.com</a>
-            </li>
+            <li><span data-i18n="contactAddressLabel">Dirección</span><strong>Carrer de Beatriu, 8, local<br>El Carmel, Horta-Guinardó, 08032 Barcelona</strong></li>
+            <li><span data-i18n="contactMobileLabel">Móvil / WhatsApp</span><a href="tel:+34609002200">609 00 22 00</a></li>
+            <li><span data-i18n="contactLandLabel">Fijo</span><a href="tel:+34934298020">934 29 80 20</a></li>
+            <li><span data-i18n="contactMailLabel">Email</span><a href="mailto:jnavarroehijo@gmail.com">jnavarroehijo@gmail.com</a></li>
             <li>
               <span data-i18n="contactHoursLabel">Horario</span>
               <strong data-i18n="contactHours">Lunes a Viernes · 09:00–13:00 y 16:00–20:00<br>Sábado y Domingo cerrado</strong>
-              <em class="hours-status" id="hours-status"></em>
             </li>
           </ul>
-
           <div class="contact-ctas">
             <a class="btn btn-brass" href="https://wa.me/34609002200" target="_blank" rel="noopener">WhatsApp 609 00 22 00</a>
             <a class="btn btn-outline" href="tel:+34609002200" data-i18n="contactCall">Llamar 609 00 22 00</a>
           </div>
         </div>
-
-        <div class="map-card">
-          <iframe
-            title="Mapa del taller en Carrer de Beatriu, 8, Barcelona"
-            src="https://maps.google.com/maps?q=Carrer%20de%20Beatriu%2C%208%2C%2008032%20Barcelona&z=16&output=embed"
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"
-            allowfullscreen></iframe>
+        <div class="map-card reveal-mask">
+          <iframe title="Mapa del taller en Carrer de Beatriu, 8, Barcelona" src="https://maps.google.com/maps?q=Carrer%20de%20Beatriu%2C%208%2C%2008032%20Barcelona&z=16&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
           <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Carrer+de+Beatriu+8+08032+Barcelona" target="_blank" rel="noopener" data-i18n="mapOpen">Abrir en Google Maps</a>
         </div>
       </div>
@@ -408,6 +437,21 @@
       <p class="footer-note" data-i18n="footerNote">5,0 ★ · 113 reseñas en Google. Fotografías de archivo, usadas como referencia visual.</p>
     </div>
   </footer>
+
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-labelledby="lightbox-caption">
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Cerrar">×</button>
+    <button type="button" class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Anterior">‹</button>
+    <figure>
+      <img id="lightbox-image" src="./images/wardrobe.jpg" alt="Vestidor de madera a medida con estantes y cajones">
+      <figcaption>
+        <span id="lightbox-caption"></span>
+        <a class="btn btn-brass" id="lightbox-wa" href="https://wa.me/34609002200" target="_blank" rel="noopener" data-i18n="lightboxWa">Pedir algo similar por WhatsApp</a>
+      </figcaption>
+    </figure>
+    <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Siguiente">›</button>
+  </div>
+
+  <a class="wa-float" href="https://wa.me/34609002200" target="_blank" rel="noopener" aria-label="WhatsApp 609 00 22 00">WhatsApp</a>
 
   <div class="mobile-bar" role="navigation" aria-label="Acciones rápidas">
     <a class="mobile-bar-call" href="tel:+34609002200" data-i18n="mobileCall">Llamar 609 00 22 00</a>
